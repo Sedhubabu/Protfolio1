@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sedhu Babu K, Backend Engineer</title>
+<meta name="description" content="Backend engineer in Bengaluru working with Python, Django, FastAPI, PostgreSQL and LiveKit.">
+<meta property="og:title" content="Sedhu Babu K, Backend Engineer">
+<meta property="og:description" content="Python, Django, FastAPI, PostgreSQL and real-time systems.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314213d'/><text x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='17' fill='white'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="#top">Sedhu Babu K</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#project">Project</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1>I build backends that keep working when something fails.</h1>
+      <p class="lead">I'm a backend engineer in Bengaluru. I work on online exams, live video proctoring, university results and payments, mostly in Python, Django, FastAPI and PostgreSQL.</p>
+      <p class="links"><a class="button" href="mailto:sedhubabu.admire@gmail.com">Email me</a><a href="Sedhu_Babu_K_Backend_Engineer.pdf">Resume (PDF)</a><a href="https://github.com/Sedhubabu">GitHub</a><a href="https://www.linkedin.com/in/sedhu-babu-k-756143265">LinkedIn</a></p>
+    </div>
+
+    <div class="sim" aria-labelledby="sim-title">
+      <h2 id="sim-title">What happens to a webhook when the receiver is…</h2>
+      <div class="modes" role="group" aria-label="Receiver state">
+        <button type="button" data-mode="ok" aria-pressed="false">healthy</button>
+        <button type="button" data-mode="flaky" aria-pressed="true">flaky</button>
+        <button type="button" data-mode="down" aria-pressed="false">down</button>
+      </div>
+      <ol id="log">
+        <li><span>try 1</span><b class="bad">503</b><i style="--w:8%"></i><span>wait 4 s</span></li>
+        <li><span>try 2</span><b class="bad">timeout</b><i style="--w:15%"></i><span>wait 8 s</span></li>
+        <li><span>try 3</span><b class="ok">200</b><i></i><span>delivered</span></li>
+      </ol>
+      <p id="result" role="status">Delivered on the third try. The receiver sees the same ID each time, so it can ignore repeats.</p>
+      <p class="note">A simulation of the retry rule in <a href="#project">HookRelay</a>, played faster than real time.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <h2>Work</h2>
+    <article class="job">
+      <header><h3>Software Engineer I, SeitoAI</h3><p>Aug 2026 to now<br>Bengaluru</p></header>
+      <div>
+        <h4>ERP for university results and certificates</h4>
+        <ul>
+          <li>Built the result workflow in Django REST Framework: marks intake, relative grading, approval, freeze and publishing. Long grading runs go through Celery and report progress.</li>
+          <li>Built re-evaluation across two systems: student application, Razorpay payment, evaluator assignment, decision and result sync.</li>
+          <li>Added single sign-on, role-based dashboards, one active session per user, and audit logs.</li>
+        </ul>
+        <h4>ExamStack, an online exam platform</h4>
+        <ul>
+          <li>Designed the queue that shares answer sheets between evaluators, with daily limits and timed locks that return unfinished sheets.</li>
+          <li>Cut a slow PostgreSQL dashboard query from about 25 seconds to 8, by reading its query plan and removing repeated joins.</li>
+          <li>Reworked exam recording so every clip is kept when a student shares their screen again.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job">
+      <header><h3>Backend Developer, Chadura Tech</h3><p>Feb 2025 to Jul 2026<br>Bengaluru</p></header>
+      <ul>
+        <li>Built core ExamStack modules: question banks, exam sessions, enrolment, and question selection by course outcome.</li>
+        <li>Designed how an exam attempt behaves through breaks, dropped connections, rejoining and automatic submission.</li>
+        <li>Set up self-hosted LiveKit for live proctoring, with a TURN server and recording to AWS S3.</li>
+        <li>Built a FastAPI service for face verification, used by the Django backend.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header><h3>Python and Django Intern, CubeAISolutions Tech</h3><p>Jun to Aug 2024<br>Namakkal</p></header>
+      <ul><li>Worked on JWT login, role-based access and debugging live APIs.</li></ul>
+    </article>
+  </section>
+
+  <section class="tint" id="project">
+    <div class="wrap">
+      <h2>HookRelay</h2>
+      <p class="lead">My own open-source webhook delivery service. An app sends one event; HookRelay signs it, delivers it to every subscriber, retries failures and lets you replay them.</p>
+      <div class="project">
+        <img src="img/hookrelay.png" width="1200" height="640" alt="HookRelay dashboard: totals for succeeded, pending and failed deliveries above a table of recent deliveries with replay buttons">
+        <ul>
+          <li><strong>No lost events.</strong> I killed the worker with 28 deliveries in flight. After a restart, all 3,000 events in the run arrived.</li>
+          <li><strong>No double claims.</strong> Workers share a PostgreSQL queue using row locks and leases.</li>
+          <li><strong>Safe by default.</strong> Requests are signed, and URLs that lead to private networks are refused.</li>
+          <li><strong>Tested for real.</strong> 46 tests run against PostgreSQL, Redis and a live HTTP receiver.</li>
+        </ul>
+      </div>
+      <p class="links"><a class="button" href="https://github.com/Sedhubabu/hookrelay">View the code</a><span>FastAPI, PostgreSQL, Redis, asyncio, Docker</span></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <div><dt>Backend</dt><dd>Python, Django, Django REST Framework, FastAPI, SQLAlchemy</dd></div>
+      <div><dt>Data and jobs</dt><dd>PostgreSQL, query tuning, Redis, Celery</dd></div>
+      <div><dt>Real-time</dt><dd>LiveKit, WebRTC, Egress recording, WebSockets, webhooks</dd></div>
+      <div><dt>Running it</dt><dd>Docker, AWS S3 and EC2, Nginx, Linux, GitLab CI/CD, pytest</dd></div>
+      <div><dt>Education</dt><dd>B.E. in Electronics and Communication Engineering, Kongunadu College of Engineering and Technology, 2020 to 2024</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Have a backend problem to solve?</h2>
+    <p><a href="mailto:sedhubabu.admire@gmail.com">sedhubabu.admire@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/Sedhubabu">GitHub</a><a href="https://www.linkedin.com/in/sedhu-babu-k-756143265">LinkedIn</a></p>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

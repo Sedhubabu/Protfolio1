@@ -1,0 +1,89 @@
+:root {
+  --ink: #14213d; --soft: #52607c; --line: #d5dce8; --tint: #eaf0f8; --blue: #2450c4;
+  --log-soft: #a9b7d3; --log-ok: #7fe0ae; --log-bad: #ffb0a3; --log-bar: #3f5689;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); letter-spacing: -.025em; }
+h2 { font-size: 2rem; letter-spacing: -.015em; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1rem; margin-bottom: 8px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.lead { font-size: 1.15rem; color: var(--soft); max-width: 36em; }
+
+.top { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; padding-block: 22px; }
+.top a { color: inherit; text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.name { font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding-block: 64px 104px; }
+.hero .lead { margin-top: 22px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 30px; }
+.button { background: var(--blue); color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: 500; }
+.button:hover { background: var(--ink); }
+
+.sim { background: var(--ink); color: #fff; border-radius: 12px; padding: 26px; min-width: 0; }
+.sim h2 { font-size: 1.1rem; letter-spacing: 0; line-height: 1.4; }
+.modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+.modes button { font: inherit; font-size: .95rem; color: #fff; background: none; border: 1px solid var(--log-soft); border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+.modes button[aria-pressed=true] { background: #fff; color: var(--ink); border-color: #fff; }
+.sim :focus-visible { outline-color: #fff; }
+#log { list-style: none; padding: 0; min-height: 232px; font: .84rem/29px var(--mono); }
+#log li { display: grid; grid-template-columns: 3.4em 4.6em 1fr 7.6em; gap: 12px; align-items: center; }
+#log span { color: var(--log-soft); }
+#log span:last-child { text-align: right; white-space: nowrap; }
+#log i { height: 6px; width: var(--w, 0); background: var(--log-bar); border-radius: 3px; }
+#log .ok { color: var(--log-ok); }
+#log .bad { color: var(--log-bad); }
+#result { min-height: 3.2em; margin-top: 12px; }
+.note { color: var(--log-soft); font-size: .88rem; margin-top: 10px; }
+.note a { color: inherit; }
+
+#work { padding-bottom: 88px; }
+.job { display: grid; grid-template-columns: 270px 1fr; gap: 16px 48px; padding-block: 34px; border-bottom: 1px solid var(--line); }
+.job:last-child { border: 0; }
+.job header p { color: var(--soft); margin-top: 8px; }
+ul { padding-left: 1.1em; max-width: 64ch; }
+li + li { margin-top: 8px; }
+#log li { margin: 0; }
+ul + h4 { margin-top: 26px; }
+
+.tint { background: var(--tint); padding-block: 80px; }
+.tint h2 { margin-bottom: 14px; }
+.project { display: grid; grid-template-columns: 1.35fr 1fr; gap: 44px; align-items: center; margin-top: 38px; }
+.project img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.project ul { list-style: none; padding: 0; }
+.project li + li { margin-top: 16px; }
+.tint .links span { color: var(--soft); }
+
+#skills { padding-block: 80px; }
+#skills dl { margin-top: 24px; }
+#skills dl div { display: grid; grid-template-columns: 270px 1fr; gap: 2px 48px; padding-block: 13px; border-bottom: 1px solid var(--line); }
+#skills dl div:last-child { border: 0; }
+dt { font-weight: 700; }
+
+footer { background: var(--ink); color: #fff; padding-block: 64px; }
+footer a { color: #fff; }
+footer h2 { margin-bottom: 14px; }
+footer p:not(.links) { font-size: 1.25rem; overflow-wrap: anywhere; }
+footer .links { margin-top: 18px; }
+footer :focus-visible { outline-color: #fff; }
+
+@media (max-width: 860px) {
+  .hero, .project { grid-template-columns: 1fr; }
+  .hero { padding-block: 32px 72px; gap: 44px; }
+  .job, #skills dl div { grid-template-columns: 1fr; }
+  .sim { padding: 20px; }
+}
+@media (max-width: 440px) {
+  #log li { grid-template-columns: 3.4em 4.6em 1fr; }
+  #log i { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
